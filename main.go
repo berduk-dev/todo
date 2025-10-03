@@ -23,9 +23,9 @@ func main() {
 	todoService := service.New(todoRepository)
 	todoHandler := handler.New(todoService)
 
-	r.POST("/users", todoHandler.CreateUser)
-	r.POST("/users/:id/pages", todoHandler.CreatePage)
-	r.POST("/pages/:id/tasks", todoHandler.CreateTask)
+	r.POST("/users", todoHandler.CreateUser)                // Создание юзера
+	r.POST("/users/:id/pages", todoHandler.CreatePage)      // Создание страницы по userID
+	r.POST("/pages/:id/tasks", todoHandler.CreateTask)      // Создание задачи по pageID
 	r.GET("/users/:id", todoHandler.GetUserByID)            // Получение пользователя по ID
 	r.GET("/users/:id/pages", todoHandler.GetPagesByUserID) // Страницы пользователя
 	r.GET("/pages/:id", todoHandler.GetPageByID)            // Страница по ID
